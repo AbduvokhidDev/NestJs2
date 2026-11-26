@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GameType {
+  ACTIVE //faol
+  INACTIVE //nofaol
+  NONE //oynalmagan
+  DELETE //ochirilgan
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+model User {
+  id          Int           @id @default(autoincrement())
+  name        String
+  email       String        @unique
+  password    String?
+  role        UserRole      @default(USER)
+  gameHistory GameHistory[]
+}
+
+model Game {
+  id           Int            @id @default(autoincrement())
+  name         String
+  photo        String
+  gameLink     String
+  video        String?
+  status       GameType       @default(NONE)
+  gameHistory  GameHistory[]
+  gameCategory GameCategory[]
+}
+
+model Category {
+  id           Int            @id @default(autoincrement())
+  name         String
+  icon         String
+  status       GameType       @default(ACTIVE)
+  gameCategory GameCategory[]
+}
+
+model GameHistory {
+  id        Int      @id @default(autoincrement())
+  gameId    Int
+  createdAt DateTime @default(now())
+  userId    Int
+  game      Game     @relation(fields: [gameId], references: [id])
+  user      User?    @relation(fields: [userId], references: [id])
+}
+
+model GameCategory {
+  id         Int      @id @default(autoincrement())
+  gameId     Int
+  categoryId Int
+  game       Game     @relation(fields: [gameId], references: [id])
+  category   Category @relation(fields: [categoryId], references: [id])
+}
