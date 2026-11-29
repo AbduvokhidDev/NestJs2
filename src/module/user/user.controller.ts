@@ -7,7 +7,7 @@ export class UserController {
   constructor(private readonly service: UserService) {
   }
   @Get("users")
-  getallUsers(): string {
+  getallUsers() {
     return this.service.getUser()
   }
   @Get("one/:id")
@@ -15,7 +15,7 @@ export class UserController {
     return this.service.getone()
   }
   @Post("post")
-  postUser(@Body() body: CreateUserDto): string {
+  postUser(@Body() body: CreateUserDto) {
     return this.service.postUser(body)
   }
   @Delete("delete/:id")

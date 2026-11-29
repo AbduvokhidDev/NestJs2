@@ -1,18 +1,21 @@
 import { Injectable } from '@nestjs/common';
+import { DatabaseService } from '../../config/database/database.service.js';
 import { CreateUserDto } from './dto/create.user.dto.js';
+
 
 @Injectable()
 export class UserService {
-  constructor() { }
+  constructor(private readonly prisma: DatabaseService) { }
   getUser() {
-    return "users"
+    const data = this.prisma.user.findMany({})
+    return data
   }
   getone() {
     return "one user"
   }
   postUser(data: CreateUserDto) {
-    console.log(data)
-    return "post"
+    return data
+
   }
   deleteUser() {
     return "DELETE"
