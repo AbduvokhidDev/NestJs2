@@ -10,8 +10,9 @@ export class GameService {
     const data = this.prisma.game.findMany({})
     return data
   }
-  getOneGame() {
-    return "one game"
+  getOneGame(id: number) {
+    this.prisma.game.findFirst({ where: { id } })
+
   }
   async postGame(data: createGameDto) {
     const { photo, name, gameLink } = data;

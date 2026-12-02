@@ -11,9 +11,9 @@ export class GameController {
   getAllGames() {
     return this.service.getGame()
   }
-  @Get("getone/:id")
-  getOneGame() {
-    return this.service.getOneGame()
+  @Get(":id")
+  getOneGame(@Param("id", ParseIntPipe) id: number) {
+    return this.service.getOneGame(id)
   }
   @Put(':id')
   putgame(@Param("id", ParseIntPipe) id: number,
