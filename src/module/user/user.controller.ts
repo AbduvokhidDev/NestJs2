@@ -1,23 +1,22 @@
-import { Body, Controller, Delete, Get, Post } from '@nestjs/common';
-import { CreateUserDto } from './dto/create.user.dto.js';
+import { Controller, Delete, Get, UseGuards } from '@nestjs/common';
+import { AuthGuard } from '../../common/auth.guard.js';
 import { UserService } from './user.service.js';
 
 @Controller('user')
 export class UserController {
   constructor(private readonly service: UserService) {
   }
+  @UseGuards(AuthGuard)
   @Get("users")
   getallUsers() {
     return this.service.getUser()
   }
+  @UseGuards(AuthGuard)
   @Get("one/:id")
   getOne(): string {
     return this.service.getone()
   }
-  @Post("post")
-  postUser(@Body() body: CreateUserDto) {
-    return this.service.postUser(body)
-  }
+  @UseGuards(AuthGuard)
   @Delete("delete/:id")
   deleteUser(): string {
     return this.service.deleteUser()
